@@ -6,28 +6,28 @@
     <title>{{ title or 'Market Intelligence System' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="bg-slate-50 text-slate-900">
+  <body class="bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 text-slate-900">
     <div class="min-h-screen">
-      <header class="bg-white border-b border-slate-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header class="bg-white/90 backdrop-blur border-b border-slate-200 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <p class="text-slate-900 text-lg font-semibold">Sri Lanka E-Commerce Market Intelligence</p>
-            <p class="text-sm text-slate-600 mt-1">Powerful Daraz market analytics, model interpretation, and reporting in one app.</p>
+            <p class="text-slate-900 text-xl font-semibold">Sri Lanka E-Commerce Market Intelligence</p>
+            <p class="text-sm text-slate-500 mt-1">Insightful Daraz analytics with professional reporting, prediction, and dashboard views.</p>
           </div>
-          <nav class="flex flex-wrap gap-3 text-sm">
-            <a class="text-slate-700 hover:text-blue-600" href="/">Home</a>
-            <a class="text-slate-700 hover:text-blue-600" href="/predict">Predict</a>
-            <a class="text-slate-700 hover:text-blue-600" href="/how-it-works">How it works</a>
+          <nav class="flex flex-wrap items-center gap-3 text-sm">
+            <a class="rounded-full px-4 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600" href="/">Home</a>
+            <a class="rounded-full px-4 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600" href="/predict">Predict</a>
+            <a class="rounded-full px-4 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600" href="/how-it-works">How it works</a>
           </nav>
         </div>
       </header>
 
-      <main class="max-w-6xl mx-auto px-4 py-8">
+      <main class="max-w-6xl mx-auto px-4 py-10">
         {% block content %}{% endblock %}
       </main>
     </div>
-    <footer class="bg-white border-t border-slate-200 mt-8">
-      <div class="max-w-6xl mx-auto px-4 py-4 text-xs text-slate-500 text-center">Built for Sri Lanka e-commerce market intelligence. Use the web interface to inspect reports, figures, and make predictions.</div>
+    <footer class="bg-white/90 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 py-4 text-xs text-slate-500 text-center">Built for Sri Lanka e-commerce market intelligence. Explore data, reports, and demand predictions in one place.</div>
     </footer>
   </body>
 </html>

@@ -1,38 +1,43 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="grid gap-6">
-  <section class="grid lg:grid-cols-[2fr_1fr] gap-6">
-    <div class="bg-white rounded-3xl shadow-sm p-8">
-      <h1 class="text-3xl font-semibold mb-4">Market Intelligence Dashboard</h1>
-      <p class="text-slate-600 mb-6">Explore Daraz Sri Lanka analytics, view generated reports, and make demand predictions with the trained model.</p>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <a href="/predict" class="rounded-3xl bg-blue-600 px-6 py-5 text-center font-semibold text-white shadow hover:bg-blue-700">Predict Demand</a>
-        <a href="/how-it-works" class="rounded-3xl bg-slate-100 px-6 py-5 text-center font-semibold text-slate-900 shadow hover:bg-slate-200">How It Works</a>
+  <section class="grid gap-6 lg:grid-cols-[2fr_1fr]">
+    <div class="bg-gradient-to-br from-indigo-600 via-sky-600 to-cyan-500 rounded-[32px] p-8 text-white shadow-xl">
+      <span class="inline-flex rounded-full bg-white/10 px-4 py-1 text-sm uppercase tracking-[0.2em] text-white/90">Dashboard</span>
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight">Sri Lanka E-Commerce Market Intelligence</h1>
+      <p class="mt-4 max-w-2xl text-slate-100/90 leading-7">A polished analytics interface to inspect reports, preview charts, and predict product demand for Daraz Sri Lanka items.</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <a href="/predict" class="rounded-3xl bg-white/95 px-6 py-5 text-center font-semibold text-slate-900 shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:bg-white">Predict Demand</a>
+        <a href="/how-it-works" class="rounded-3xl bg-slate-800/90 px-6 py-5 text-center font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:-translate-y-0.5 hover:bg-slate-700/95">How It Works</a>
       </div>
     </div>
 
-    <aside class="bg-white rounded-3xl shadow-sm p-8">
-      <h2 class="text-xl font-semibold mb-3">Artifacts</h2>
-      <div class="space-y-6 text-sm text-slate-700">
+    <aside class="rounded-[32px] bg-white p-8 shadow-xl border border-slate-200">
+      <h2 class="text-2xl font-semibold text-slate-900">Latest artifacts</h2>
+      <p class="mt-2 text-sm text-slate-500">Open reports or preview figure thumbnails directly from the dashboard.</p>
+      <div class="mt-8 space-y-6">
         <div>
-          <h3 class="font-semibold mb-2">Reports</h3>
+          <h3 class="font-semibold text-slate-900 mb-3">Reports</h3>
           {% if reports %}
-            <ul class="space-y-2">
+            <ul class="space-y-2 text-sm text-slate-700">
             {% for r in reports %}
-              <li><a class="text-blue-600 hover:underline" href="/reports/{{ r }}">{{ r }}</a></li>
+              <li><a class="text-sky-600 hover:underline" href="/reports/{{ r }}">{{ r }}</a></li>
             {% endfor %}
             </ul>
           {% else %}
-            <p class="text-slate-500">No PDF reports yet. Run <code>--generate-report</code>.</p>
+            <p class="text-slate-500">No reports generated yet. Run <code>--generate-report</code>.</p>
           {% endif %}
         </div>
         <div>
-          <h3 class="font-semibold mb-2">Figure Preview</h3>
+          <h3 class="font-semibold text-slate-900 mb-3">Figures</h3>
           {% if figs %}
-            <div class="grid gap-2">
+            <div class="grid gap-3 sm:grid-cols-2">
             {% for f in figs[:4] %}
-              <a class="block overflow-hidden rounded-3xl border border-slate-200" href="/figures/{{ f }}" target="_blank">
-                <img src="/figures/{{ f }}" alt="{{ f }}" class="h-28 w-full object-cover">
+              <a class="group block overflow-hidden rounded-[24px] border border-slate-200 bg-slate-50 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" href="/figures/{{ f }}" target="_blank">
+                <div class="relative h-36 overflow-hidden bg-slate-100">
+                  <img src="/figures/{{ f }}" alt="{{ f }}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                </div>
+                <div class="p-3 text-sm text-slate-700">{{ f }}</div>
               </a>
             {% endfor %}
             </div>

@@ -1,69 +1,77 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="bg-white rounded-3xl shadow-sm p-8 max-w-4xl mx-auto">
-  <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-start">
-    <div>
-      <h1 class="text-3xl font-semibold mb-3">Predict Demand</h1>
-      <p class="text-slate-600 mb-6">Enter product details and see demand predictions with feature insights.</p>
-      <form method="post" class="space-y-5">
-        <div>
-          <label class="block text-sm font-medium text-slate-700">Product Name</label>
-          <input name="product_name" required class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-          <div>
-            <label class="block text-sm font-medium text-slate-700">Price (LKR)</label>
-            <input name="price" required class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+<div class="bg-gradient-to-br from-slate-100 via-white to-slate-100 rounded-[32px] p-6 shadow-xl">
+  <div class="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[1.4fr_1fr] items-start">
+    <div class="space-y-6">
+      <div class="rounded-[32px] bg-white p-8 shadow-lg border border-slate-200">
+        <span class="inline-flex rounded-full bg-sky-100 px-4 py-1 text-sm font-semibold text-sky-700">Interactive prediction</span>
+        <h1 class="mt-6 text-4xl font-semibold text-slate-900">Predict Product Demand</h1>
+        <p class="mt-4 max-w-2xl text-slate-600 leading-7">Fill in product details and the model will return a demand label, confidence score, and the features that most influenced the result.</p>
+      </div>
+      <div class="rounded-[32px] bg-white p-8 shadow-lg border border-slate-200">
+        <form method="post" class="space-y-6">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-semibold text-slate-700">Product Name</span>
+              <input name="product_name" required class="mt-3 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-semibold text-slate-700">Price (LKR)</span>
+              <input name="price" required class="mt-3 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+            </label>
           </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-700">Units Sold</label>
-            <input name="units_sold" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-semibold text-slate-700">Units Sold</span>
+              <input name="units_sold" class="mt-3 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-semibold text-slate-700">Review Count</span>
+              <input name="reviews" type="number" class="mt-3 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+            </label>
           </div>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-          <div>
-            <label class="block text-sm font-medium text-slate-700">Review Count</label>
-            <input name="reviews" type="number" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          <label class="block">
+            <span class="text-sm font-semibold text-slate-700">Seller Region</span>
+            <input name="seller_region" value="Local" class="mt-3 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+          </label>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="rounded-3xl bg-gradient-to-r from-sky-600 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 hover:from-sky-700 hover:to-cyan-600">Predict now</button>
+            <a href="/" class="text-sm font-medium text-sky-700 hover:underline">Back to dashboard</a>
           </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-700">Seller Region</label>
-            <input name="seller_region" value="Local" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="submit" class="rounded-3xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-blue-700">Predict now</button>
-          <a href="/" class="text-sm text-blue-600 hover:underline">Back to dashboard</a>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
-    <div class="space-y-5">
-      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
-        <h2 class="font-semibold text-lg mb-3">Model workflow</h2>
-        <p class="text-sm text-slate-600">The app cleans input values and computes demand-related features before running the trained model. You can view confidence and feature contributions on each prediction.</p>
+    <aside class="space-y-6">
+      <div class="rounded-[32px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 text-white shadow-xl">
+        <h2 class="text-xl font-semibold mb-3">Model workflow</h2>
+        <p class="text-sm leading-6 text-slate-300">This interface uses the trained model to convert your raw product input into a demand label, confidence score, and feature insights. It helps you understand why the model scores a product as high or low demand.</p>
       </div>
       {% if prediction is not none %}
-      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 class="font-semibold text-lg mb-3">Prediction result</h2>
-        <div class="space-y-4">
-          <div class="rounded-3xl bg-slate-50 p-4">
-            <div class="text-sm text-slate-500">Demand Level</div>
-            <div class="text-2xl font-semibold">{{ prediction }}</div>
-            <div class="text-sm text-slate-500">Confidence: {{ '%.2f'|format(confidence) if confidence else 'N/A' }}</div>
+      <div class="rounded-[32px] bg-white p-6 shadow-lg border border-slate-200">
+        <h2 class="text-xl font-semibold text-slate-900 mb-4">Prediction result</h2>
+        <div class="grid gap-4">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Demand Level</p>
+            <p class="mt-2 text-3xl font-semibold text-slate-900">{{ prediction }}</p>
+            <p class="text-sm text-slate-500">Confidence: {{ '%.2f'|format(confidence) if confidence else 'N/A' }}</p>
           </div>
-          <div class="rounded-3xl bg-slate-50 p-4">
-            <div class="text-sm text-slate-500 mb-2">Computed features</div>
-            <ul class="space-y-2 text-sm text-slate-700">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+            <p class="text-sm text-slate-500 mb-3">Computed features</p>
+            <dl class="space-y-3 text-sm text-slate-700">
             {% for k,v in features.items() %}
-              <li><strong>{{ k }}:</strong> {{ v }}</li>
+              <div class="flex items-center justify-between rounded-3xl bg-white px-4 py-3 shadow-sm">
+                <dt class="font-medium">{{ k }}</dt>
+                <dd>{{ v }}</dd>
+              </div>
             {% endfor %}
-            </ul>
+            </dl>
           </div>
           {% if fi %}
-          <div class="rounded-3xl bg-slate-50 p-4">
-            <div class="text-sm text-slate-500 mb-2">Feature importances</div>
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+            <p class="text-sm text-slate-500 mb-3">Feature importances</p>
             <ul class="space-y-2 text-sm text-slate-700">
             {% for k,v in fi.items() %}
-              <li>{{ k }}: {{ '%.3f'|format(v) }}</li>
+              <li class="flex items-center justify-between rounded-3xl bg-white px-4 py-3 shadow-sm"><span>{{ k }}</span><span>{{ '%.3f'|format(v) }}</span></li>
             {% endfor %}
             </ul>
           </div>
@@ -71,7 +79,7 @@
         </div>
       </div>
       {% endif %}
-    </div>
+    </aside>
   </div>
 </div>
 {% endblock %}

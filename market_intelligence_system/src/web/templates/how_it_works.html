@@ -1,40 +1,44 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="bg-white rounded-3xl shadow-sm p-8">
-  <div class="grid gap-6 md:grid-cols-[2fr_1fr] items-start">
+<div class="bg-white rounded-[32px] p-8 shadow-xl border border-slate-200">
+  <div class="grid gap-8 lg:grid-cols-[2fr_1fr] items-start">
     <div>
-      <h1 class="text-3xl font-semibold mb-4">How the Market Intelligence System Works</h1>
-      <p class="text-slate-700 mb-4">This app transforms raw Daraz product listings into business-ready insights, demand predictions, and visual reports. The interface shows how each step contributes to the final model.</p>
-      <div class="space-y-5">
-        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
-          <h2 class="font-semibold text-xl mb-2">1. Load & Validate</h2>
-          <p class="text-slate-600">The raw Excel dataset is loaded from <span class="font-mono">data/raw/</span>. Column names are normalized so the pipeline accepts common file variants.</p>
+      <div class="flex items-center gap-3 mb-6">
+        <span class="inline-flex rounded-full bg-sky-100 px-3 py-1 text-sm font-semibold text-sky-700">Explain</span>
+        <p class="text-sm text-slate-500">Follow the pipeline from raw dataset to prediction and report generation.</p>
+      </div>
+      <h1 class="text-4xl font-semibold text-slate-900 mb-4">How the System Works</h1>
+      <p class="text-slate-600 leading-8 mb-8">This interface shows the end-to-end flow: load raw data, normalize and clean it, build analytic features, train the model, and generate reports. It is designed to make the process easy to understand for business users and stakeholders.</p>
+      <div class="grid gap-6">
+        <div class="rounded-[28px] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">1. Load & Validate</h2>
+          <p class="text-slate-600">Raw Daraz Excel data is loaded from <span class="font-mono">data/raw/</span> and normalized to a consistent schema. The app accepts common column variants so the pipeline remains robust.</p>
         </div>
-        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
-          <h2 class="font-semibold text-xl mb-2">2. Clean Data</h2>
-          <p class="text-slate-600">Prices, units sold, and seller regions are cleaned and standardized. This step also estimates profit and cost values from the available data.</p>
+        <div class="rounded-[28px] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">2. Clean Data</h2>
+          <p class="text-slate-600">The system standardizes prices, units, seller regions, and category labels. It also estimates profit-related metrics so the model can make business-aware predictions.</p>
         </div>
-        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
-          <h2 class="font-semibold text-xl mb-2">3. Feature Engineering</h2>
-          <p class="text-slate-600">The system computes popularity, price attractiveness, competition scores, price bands, and opportunity score. These features drive both demand prediction and business insights.</p>
+        <div class="rounded-[28px] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">3. Feature Engineering</h2>
+          <p class="text-slate-600">The model uses derived signals like popularity, competition score, price attractiveness, and opportunity score to identify high-demand listings.</p>
         </div>
-        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
-          <h2 class="font-semibold text-xl mb-2">4. Label & Train</h2>
-          <p class="text-slate-600">Demand is labeled into categories and the model is trained using Random Forest (with XGBoost comparison). The best model is saved to <span class="font-mono">models/demand_model.joblib</span>.</p>
+        <div class="rounded-[28px] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">4. Train & Evaluate</h2>
+          <p class="text-slate-600">Demand is labeled and the training pipeline compares Random Forest and XGBoost models. The best-performing model is saved and used by the prediction UI.</p>
         </div>
-        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
-          <h2 class="font-semibold text-xl mb-2">5. Report Generation</h2>
-          <p class="text-slate-600">The app generates full reports, figures, Excel sheets, and a PDF summary from the processed dataset.</p>
+        <div class="rounded-[28px] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-2">5. Reporting</h2>
+          <p class="text-slate-600">The generated reports include PDF summaries, Excel workbooks, and chart images for visual exploration.</p>
         </div>
       </div>
     </div>
-    <aside class="rounded-3xl bg-blue-600 text-white p-6 shadow-sm">
-      <h2 class="text-xl font-semibold mb-3">Quick facts</h2>
-      <ul class="space-y-3 text-sm">
+    <aside class="rounded-[32px] bg-gradient-to-br from-sky-700 via-blue-600 to-indigo-700 text-white p-8 shadow-xl">
+      <h2 class="text-2xl font-semibold mb-4">Quick facts</h2>
+      <ul class="space-y-4 text-sm leading-7">
         <li><span class="font-semibold">Models:</span> RandomForest, XGBoost comparison</li>
-        <li><span class="font-semibold">Reports:</span> PDF, Excel, charts</li>
-        <li><span class="font-semibold">UI:</span> Tailwind CSS + Flask</li>
-        <li><span class="font-semibold">Input:</span> Raw dataset from Daraz Sri Lanka</li>
+        <li><span class="font-semibold">Reports:</span> PDF, Excel, chart galleries</li>
+        <li><span class="font-semibold">UI:</span> Tailwind CSS + Flask dashboard</li>
+        <li><span class="font-semibold">Goal:</span> business-ready market signals</li>
       </ul>
     </aside>
   </div>
