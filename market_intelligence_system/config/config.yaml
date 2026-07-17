@@ -1,0 +1,19 @@
+dataset:
+  raw_file: "Electronic Items Daraz.xlsx"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+paths:
+  models_dir: "models"
+  reports_dir: "reports"
+  figures_dir: "figures"
+pipeline:
+  random_seed: 42
+business_rules:
+  price_bands:
+    - {name: "Budget", min: 0, max: 1500}
+    - {name: "Lower-Mid", min: 1500, max: 5000}
+    - {name: "Upper-Mid", min: 5000, max: 15000}
+    - {name: "Premium", min: 15000, max: 1e9}
+  popularity_weights:
+    units: 0.7
+    reviews: 0.3

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white rounded-3xl shadow-sm p-8 max-w-4xl mx-auto">
+  <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-start">
+    <div>
+      <h1 class="text-3xl font-semibold mb-3">Predict Demand</h1>
+      <p class="text-slate-600 mb-6">Enter product details and see demand predictions with feature insights.</p>
+      <form method="post" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Product Name</label>
+          <input name="product_name" required class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Price (LKR)</label>
+            <input name="price" required class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Units Sold</label>
+            <input name="units_sold" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Review Count</label>
+            <input name="reviews" type="number" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Seller Region</label>
+            <input name="seller_region" value="Local" class="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="rounded-3xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-blue-700">Predict now</button>
+          <a href="/" class="text-sm text-blue-600 hover:underline">Back to dashboard</a>
+        </div>
+      </form>
+    </div>
+    <div class="space-y-5">
+      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+        <h2 class="font-semibold text-lg mb-3">Model workflow</h2>
+        <p class="text-sm text-slate-600">The app cleans input values and computes demand-related features before running the trained model. You can view confidence and feature contributions on each prediction.</p>
+      </div>
+      {% if prediction is not none %}
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="font-semibold text-lg mb-3">Prediction result</h2>
+        <div class="space-y-4">
+          <div class="rounded-3xl bg-slate-50 p-4">
+            <div class="text-sm text-slate-500">Demand Level</div>
+            <div class="text-2xl font-semibold">{{ prediction }}</div>
+            <div class="text-sm text-slate-500">Confidence: {{ '%.2f'|format(confidence) if confidence else 'N/A' }}</div>
+          </div>
+          <div class="rounded-3xl bg-slate-50 p-4">
+            <div class="text-sm text-slate-500 mb-2">Computed features</div>
+            <ul class="space-y-2 text-sm text-slate-700">
+            {% for k,v in features.items() %}
+              <li><strong>{{ k }}:</strong> {{ v }}</li>
+            {% endfor %}
+            </ul>
+          </div>
+          {% if fi %}
+          <div class="rounded-3xl bg-slate-50 p-4">
+            <div class="text-sm text-slate-500 mb-2">Feature importances</div>
+            <ul class="space-y-2 text-sm text-slate-700">
+            {% for k,v in fi.items() %}
+              <li>{{ k }}: {{ '%.3f'|format(v) }}</li>
+            {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

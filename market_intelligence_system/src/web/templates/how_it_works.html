@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white rounded-3xl shadow-sm p-8">
+  <div class="grid gap-6 md:grid-cols-[2fr_1fr] items-start">
+    <div>
+      <h1 class="text-3xl font-semibold mb-4">How the Market Intelligence System Works</h1>
+      <p class="text-slate-700 mb-4">This app transforms raw Daraz product listings into business-ready insights, demand predictions, and visual reports. The interface shows how each step contributes to the final model.</p>
+      <div class="space-y-5">
+        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
+          <h2 class="font-semibold text-xl mb-2">1. Load & Validate</h2>
+          <p class="text-slate-600">The raw Excel dataset is loaded from <span class="font-mono">data/raw/</span>. Column names are normalized so the pipeline accepts common file variants.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
+          <h2 class="font-semibold text-xl mb-2">2. Clean Data</h2>
+          <p class="text-slate-600">Prices, units sold, and seller regions are cleaned and standardized. This step also estimates profit and cost values from the available data.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
+          <h2 class="font-semibold text-xl mb-2">3. Feature Engineering</h2>
+          <p class="text-slate-600">The system computes popularity, price attractiveness, competition scores, price bands, and opportunity score. These features drive both demand prediction and business insights.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
+          <h2 class="font-semibold text-xl mb-2">4. Label & Train</h2>
+          <p class="text-slate-600">Demand is labeled into categories and the model is trained using Random Forest (with XGBoost comparison). The best model is saved to <span class="font-mono">models/demand_model.joblib</span>.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200">
+          <h2 class="font-semibold text-xl mb-2">5. Report Generation</h2>
+          <p class="text-slate-600">The app generates full reports, figures, Excel sheets, and a PDF summary from the processed dataset.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="rounded-3xl bg-blue-600 text-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold mb-3">Quick facts</h2>
+      <ul class="space-y-3 text-sm">
+        <li><span class="font-semibold">Models:</span> RandomForest, XGBoost comparison</li>
+        <li><span class="font-semibold">Reports:</span> PDF, Excel, charts</li>
+        <li><span class="font-semibold">UI:</span> Tailwind CSS + Flask</li>
+        <li><span class="font-semibold">Input:</span> Raw dataset from Daraz Sri Lanka</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+pandas>=1.4
+numpy>=1.22
+scikit-learn>=1.0
+xgboost>=1.7
+joblib
+pyyaml
+openpyxl
+plotly
+matplotlib
+missingno
+scipy
+fastapi
+uvicorn
+pydantic
+Flask
