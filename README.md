@@ -11,6 +11,8 @@ Production-style repository for analyzing Daraz Sri Lanka product data and produ
 1. Create a virtual environment and install requirements
 
 ```powershell
+first run this...
+cd ai/market_intelligence_system
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
